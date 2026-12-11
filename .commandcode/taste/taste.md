@@ -1,0 +1,1 @@
+- Hanya boleh mengakses folder proyek saat ini; jika perlu akses di luar folder proyek, harus minta izin terlebih dahulu. Confidence: 0.95
