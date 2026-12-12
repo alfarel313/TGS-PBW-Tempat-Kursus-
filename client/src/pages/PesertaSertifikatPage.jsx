@@ -46,7 +46,7 @@ export default function PesertaSertifikatPage({ akun, onLogout }) {
         <main className="main-panel">
           <div className="topbar">
             <div>
-              <p className="hero-eyebrow" style={{ color: "#4f7f93" }}>Peserta</p>
+              <p className="page-eyebrow">Peserta</p>
               <h1>Sertifikat</h1>
               <p className="muted">Ajukan sertifikat untuk kelas yang sudah lulus dan lunas. Akun: {akun?.email}</p>
             </div>
@@ -62,7 +62,7 @@ export default function PesertaSertifikatPage({ akun, onLogout }) {
           <div className="panel">
             <h2>Ajukan Sertifikat</h2>
             <p className="muted">Hanya pendaftaran yang lulus dan lunas yang bisa diajukan.</p>
-            <form onSubmit={handleAjukan} className="form" style={{ maxWidth: 640 }}>
+            <form onSubmit={handleAjukan} className="form form-max-640">
               <label>
                 Pendaftaran yang memenuhi syarat
                 <select value={idPendaftaran} onChange={(e) => setIdPendaftaran(e.target.value)} required>

@@ -43,7 +43,7 @@ export default function AdminSertifikatPage({ akun, onLogout }) {
         <main className="main-panel">
           <div className="topbar">
             <div>
-              <p className="hero-eyebrow" style={{ color: "#4f7f93" }}>Admin</p>
+              <p className="page-eyebrow">Admin</p>
               <h1>Sertifikat</h1>
               <p className="muted">Buat pengajuan manual dan pantau status persetujuan. Akun: {akun?.email}</p>
             </div>
@@ -59,7 +59,7 @@ export default function AdminSertifikatPage({ akun, onLogout }) {
           <div className="panel">
             <h2>Pengajuan Manual</h2>
             <p className="muted">Buat pengajuan untuk pendaftaran yang sudah lulus dan lunas.</p>
-            <form onSubmit={handleAjukan} className="form" style={{ maxWidth: 720 }}>
+            <form onSubmit={handleAjukan} className="form form-max-720">
               <label>
                 Pendaftaran
                 <select value={idPendaftaran} onChange={(e) => setIdPendaftaran(e.target.value)} required>
@@ -97,7 +97,7 @@ export default function AdminSertifikatPage({ akun, onLogout }) {
                   {rows.map((r) => (
                     <tr key={r.id_sertifikat}>
                       <td>{r.id_sertifikat}</td>
-                      <td>{r.nama_peserta}<div className="muted" style={{ fontSize: 12 }}>{r.email}</div></td>
+                      <td>{r.nama_peserta}<div className="muted text-small">{r.email}</div></td>
                       <td>{r.nama_kelas}</td>
                       <td>{r.nama_program}</td>
                       <td><span className="badge">{r.status_pengajuan}</span></td>

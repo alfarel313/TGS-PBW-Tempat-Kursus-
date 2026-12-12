@@ -106,7 +106,7 @@ export default function AdminPembayaranPage({ akun, onLogout }) {
         <main className="main-panel">
           <div className="topbar">
             <div>
-              <p className="hero-eyebrow" style={{ color: "#4f7f93" }}>Admin</p>
+              <p className="page-eyebrow">Admin</p>
               <h1>Verifikasi Pembayaran</h1>
               <p className="muted">Verifikasi transfer, tolak dengan alasan, atau catat pembayaran tunai. Akun: {akun?.email}</p>
             </div>
@@ -143,11 +143,11 @@ export default function AdminPembayaranPage({ akun, onLogout }) {
                     <tr key={b.id_pembayaran}>
                       <td>
                         <div>{b.nama_peserta}</div>
-                        <div className="muted" style={{ fontSize: 12 }}>{b.email}</div>
+                        <div className="muted text-small">{b.email}</div>
                       </td>
                       <td>
                         <div>{b.nama_kelas}</div>
-                        <div className="muted" style={{ fontSize: 12 }}>{b.nama_program}</div>
+                        <div className="muted text-small">{b.nama_program}</div>
                       </td>
                       <td>{formatRp(b.jumlah)}</td>
                       <td>{formatRp(b.total_tagihan)}</td>
@@ -158,7 +158,7 @@ export default function AdminPembayaranPage({ akun, onLogout }) {
                       </td>
                       <td>{b.tanggal_bayar ? new Date(b.tanggal_bayar).toLocaleString("id-ID") : "-"}</td>
                       <td>
-                        <div style={{ display: "grid", gap: 8, minWidth: 220 }}>
+                        <div className="reason-box">
                           <div className="row-actions">
                             <button className="small" onClick={() => handleVerifikasi(b.id_pembayaran, "Diterima")}>Terima</button>
                             <button className="small danger" onClick={() => handleVerifikasi(b.id_pembayaran, "Ditolak")}>Tolak</button>
@@ -180,7 +180,7 @@ export default function AdminPembayaranPage({ akun, onLogout }) {
           <div className="panel">
             <h2>Catat Pembayaran Tunai</h2>
             <p className="muted">Catat pembayaran tunai untuk pendaftaran yang belum lunas. Pembayaran tunai langsung tercatat sebagai diterima.</p>
-            <form onSubmit={handleTunai} className="form" style={{ maxWidth: 520 }}>
+            <form onSubmit={handleTunai} className="form form-max-520">
               <label>
                 Pendaftaran
                 <select
@@ -223,7 +223,7 @@ export default function AdminPembayaranPage({ akun, onLogout }) {
           <div className="panel">
             <h2>Daftarkan Peserta Manual</h2>
             <p className="muted">Untuk peserta yang datang langsung. Pendaftaran dibuat berstatus Menunggu (belum lunas) dan muncul di daftar pendaftaran.</p>
-            <form onSubmit={handleManual} className="form" style={{ maxWidth: 640 }}>
+            <form onSubmit={handleManual} className="form form-max-640">
               <div className="form-grid">
                 <label>Peserta
                   <select value={manual.id_peserta} onChange={(e) => setManual((m) => ({ ...m, id_peserta: e.target.value }))} required>

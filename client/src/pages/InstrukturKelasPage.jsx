@@ -204,7 +204,7 @@ export default function InstrukturKelasPage({ akun, onLogout }) {
         <main className="main-panel">
           <div className="topbar">
             <div>
-              <p className="hero-eyebrow" style={{ color: "#4f7f93" }}>Instruktur</p>
+              <p className="page-eyebrow">Instruktur</p>
               <h1>Kelas, Peserta & Materi</h1>
               <p className="muted">Kelola jadwal/pertemuan, materi, dan lihat peserta kelas yang Anda ajar. Akun: {akun?.email}</p>
             </div>
@@ -303,7 +303,7 @@ export default function InstrukturKelasPage({ akun, onLogout }) {
 
               <div className="panel">
                 <h2>Pertemuan Kelas</h2>
-                <form onSubmit={submitPertemuan} className="form" style={{ maxWidth: 640, marginBottom: 16 }}>
+                <form onSubmit={submitPertemuan} className="form form-max-640 mb-16">
                   <div className="form-grid">
                     <label>Judul pertemuan<input value={pForm.judul_pertemuan} onChange={(e) => setPForm((f) => ({ ...f, judul_pertemuan: e.target.value }))} required /></label>
                     <label>Tanggal<input type="date" value={pForm.tanggal_pertemuan} onChange={(e) => setPForm((f) => ({ ...f, tanggal_pertemuan: e.target.value }))} /></label>
@@ -336,7 +336,7 @@ export default function InstrukturKelasPage({ akun, onLogout }) {
               <div className="panel">
                 <h2>Materi Kelas</h2>
                 <p className="muted">Tambah materi ke pertemuan. Jenis: File (upload) atau Tautan.</p>
-                <form onSubmit={submitMateri} className="form" style={{ maxWidth: 720, marginBottom: 16 }}>
+                <form onSubmit={submitMateri} className="form form-max-720 mb-16">
                   <div className="form-grid">
                     <label>Pertemuan
                       <select value={mForm.id_pertemuan} onChange={(e) => setMForm((f) => ({ ...f, id_pertemuan: e.target.value }))} required>
@@ -358,7 +358,7 @@ export default function InstrukturKelasPage({ akun, onLogout }) {
                     )}
                   </div>
                   {editingMateri && mForm.jenis_materi === "File" && !mFile && (
-                    <p className="muted" style={{ marginTop: 8 }}>Kosongkan file jika tidak ingin mengganti file lama.</p>
+                    <p className="muted mt-12">Kosongkan file jika tidak ingin mengganti file lama.</p>
                   )}
                   <div className="actions">
                     <button type="submit" disabled={loading}>{editingMateri ? "Simpan Perubahan Materi" : "Tambah Materi"}</button>

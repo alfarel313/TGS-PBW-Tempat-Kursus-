@@ -42,7 +42,7 @@ export default function PesertaMateriPage({ akun, onLogout }) {
         <main className="main-panel">
           <div className="topbar">
             <div>
-              <p className="hero-eyebrow" style={{ color: "#4f7f93" }}>Peserta</p>
+              <p className="page-eyebrow">Peserta</p>
               <h1>Materi Kelas</h1>
               <p className="muted">Akses materi untuk kelas yang pendaftarannya sudah Aktif. Akun: {akun?.email}</p>
             </div>
@@ -95,17 +95,17 @@ export default function PesertaMateriPage({ akun, onLogout }) {
                 detail.pertemuan.map((pt) => {
                   const items = detail.materi.filter((m) => m.id_pertemuan === pt.id_pertemuan);
                   return (
-                    <div key={pt.id_pertemuan} style={{ marginBottom: 16, padding: 12, border: "1px solid #d8e8ec", borderRadius: 10, background: "#fbfefe" }}>
-                      <div style={{ fontWeight: 700, color: "#023859", marginBottom: 6 }}>
-                        {pt.judul_pertemuan} {pt.tanggal_pertemuan ? <span className="muted" style={{ fontWeight: 400 }}>({String(pt.tanggal_pertemuan).slice(0, 10)})</span> : null}
+                    <div key={pt.id_pertemuan} className="materi-card">
+                      <div className="materi-card-title">
+                        {pt.judul_pertemuan} {pt.tanggal_pertemuan ? <span className="muted">({String(pt.tanggal_pertemuan).slice(0, 10)})</span> : null}
                       </div>
                       {items.length === 0 ? (
                         <div className="muted">Belum ada materi.</div>
                       ) : (
-                        <ul style={{ margin: 0, paddingLeft: 18 }}>
+                        <ul className="materi-list">
                           {items.map((m) => (
-                            <li key={m.id_materi} style={{ marginBottom: 6 }}>
-                              <span style={{ fontWeight: 600 }}>{m.judul_materi}</span>{" "}
+                            <li key={m.id_materi}>
+                              <span className="materi-name">{m.judul_materi}</span>{" "}
                               <span className="muted">({m.jenis_materi})</span>{" — "}
                               {m.jenis_materi === "Tautan" ? (
                                 <a className="link" href={m.tautan} target="_blank" rel="noreferrer">Buka tautan</a>

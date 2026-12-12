@@ -37,7 +37,7 @@ export default function PimpinanSertifikatPage({ akun, onLogout }) {
         <main className="main-panel">
           <div className="topbar">
             <div>
-              <p className="hero-eyebrow" style={{ color: "#4f7f93" }}>Pimpinan</p>
+              <p className="page-eyebrow">Pimpinan</p>
               <h1>Persetujuan Sertifikat</h1>
               <p className="muted">Setujui atau tolak pengajuan sertifikat. Akun: {akun?.email}</p>
             </div>
@@ -69,10 +69,10 @@ export default function PimpinanSertifikatPage({ akun, onLogout }) {
                   {rows.length === 0 && <tr><td colSpan="6" className="muted">Belum ada pengajuan.</td></tr>}
                   {rows.map((r) => (
                     <tr key={r.id_sertifikat}>
-                      <td>{r.nama_peserta}<div className="muted" style={{ fontSize: 12 }}>{r.email}</div></td>
-                      <td>{r.nama_kelas}<div className="muted" style={{ fontSize: 12 }}>{r.nama_program}</div></td>
+                      <td>{r.nama_peserta}<div className="muted text-small">{r.email}</div></td>
+                      <td>{r.nama_kelas}<div className="muted text-small">{r.nama_program}</div></td>
                       <td>{r.nilai_akhir ?? "-"} ({r.status_kelulusan || "-"})</td>
-                      <td><span className="badge">{r.status_pengajuan}</span>{r.nomor_sertifikat ? <div className="muted" style={{ fontSize: 12 }}>{r.nomor_sertifikat}</div> : null}</td>
+                      <td><span className="badge">{r.status_pengajuan}</span>{r.nomor_sertifikat ? <div className="muted text-small">{r.nomor_sertifikat}</div> : null}</td>
                       <td>
                         {r.status_pengajuan === "Diajukan" ? (
                           <input

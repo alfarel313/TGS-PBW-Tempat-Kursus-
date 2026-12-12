@@ -53,7 +53,7 @@ export default function PimpinanLaporanPage({ akun, onLogout }) {
         <main className="main-panel">
           <div className="topbar">
             <div>
-              <p className="hero-eyebrow" style={{ color: "#4f7f93" }}>Pimpinan</p>
+              <p className="page-eyebrow">Pimpinan</p>
               <h1>Laporan & Dashboard</h1>
               <p className="muted">Lihat dan unduh laporan periode. Akun: {akun?.email}</p>
             </div>
@@ -81,7 +81,7 @@ export default function PimpinanLaporanPage({ akun, onLogout }) {
                   <input type="date" value={sampai} onChange={(e) => setSampai(e.target.value)} />
                 </label>
               </div>
-              <div className="actions" style={{ marginTop: 12 }}>
+              <div className="actions mt-12">
                 <button type="submit" disabled={loading}>{loading ? "Memuat..." : "Tampilkan"}</button>
                 <a className="btn secondary" href={pdfHref} target="_blank" rel="noreferrer">Unduh / Cetak PDF</a>
               </div>

@@ -18,7 +18,7 @@ export default function PesertaNilaiPage({ akun, onLogout }) {
         <main className="main-panel">
           <div className="topbar">
             <div>
-              <p className="hero-eyebrow" style={{ color: "#4f7f93" }}>Peserta</p>
+              <p className="page-eyebrow">Peserta</p>
               <h1>Nilai &amp; Kelulusan</h1>
               <p className="muted">Lihat hasil nilai akhir dan status kelulusan Anda. Akun: {akun?.email}</p>
             </div>

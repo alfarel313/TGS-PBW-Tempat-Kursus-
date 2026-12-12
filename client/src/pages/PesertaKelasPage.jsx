@@ -67,7 +67,7 @@ export default function PesertaKelasPage({ akun, onLogout }) {
         <main className="main-panel">
           <div className="topbar">
             <div>
-              <p className="hero-eyebrow" style={{ color: "#4f7f93" }}>Peserta</p>
+              <p className="page-eyebrow">Peserta</p>
               <h1>Kelas & Pendaftaran</h1>
               <p className="muted">Lihat kelas tersedia lalu daftar. Akun: {akun?.email}</p>
             </div>
@@ -176,7 +176,7 @@ export default function PesertaKelasPage({ akun, onLogout }) {
 
           {kartu && (
             <div className="panel print-area">
-              <div className="topbar" style={{ marginBottom: 12 }}>
+              <div className="topbar mb-12">
                 <div>
                   <h2>Kartu Peserta</h2>
                   <p className="muted">

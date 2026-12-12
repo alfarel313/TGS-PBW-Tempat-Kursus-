@@ -31,16 +31,19 @@ export default function ChangePasswordPage({ akun, onLogout, onSubmit }) {
   }
 
   return (
-    <div className="page">
-      <div className="card narrow">
+    <div className="page auth-page">
+      <div className="card narrow" style={{ width: "min(520px, 100%)" }}>
         <div className="topbar">
-          <h1>Ganti Kata Sandi</h1>
+          <div>
+            <p className="page-eyebrow">Keamanan Akun</p>
+            <h1>Ganti Kata Sandi</h1>
+            <p className="page-sub">Perbarui kata sandi untuk akun {akun?.email}.</p>
+          </div>
           <div className="actions">
             <Link className="btn secondary" to={routeForRole(akun?.peran)}>Kembali</Link>
             <button className="secondary" onClick={onLogout}>Logout</button>
           </div>
         </div>
-        <p className="muted">Akun: {akun?.email}</p>
         <form onSubmit={submit} className="form">
           <label>
             Kata sandi lama

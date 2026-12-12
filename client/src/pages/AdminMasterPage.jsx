@@ -203,10 +203,11 @@ export default function AdminMasterPage({ akun, onLogout }) {
   return (
     <div className="page">
       <div className="card wide">
-        <div className="topbar">
+        <div className="topbar page-header">
           <div>
+            <p className="page-eyebrow">Admin</p>
             <h1>Kelola Data Master</h1>
-            <p className="muted">Admin: {akun?.email}</p>
+            <p className="page-sub">Kelola program, instruktur, kelas, dan data peserta. Admin: {akun?.email}</p>
           </div>
           <div className="actions">
             <Link className="btn secondary" to="/admin">Kembali</Link>

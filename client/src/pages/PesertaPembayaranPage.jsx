@@ -60,7 +60,7 @@ export default function PesertaPembayaranPage({ akun, onLogout }) {
         <main className="main-panel">
           <div className="topbar">
             <div>
-              <p className="hero-eyebrow" style={{ color: "#4f7f93" }}>Peserta</p>
+              <p className="page-eyebrow">Peserta</p>
               <h1>Pembayaran</h1>
               <p className="muted">Kirim bukti transfer dan pantau status pembayaran Anda. Akun: {akun?.email}</p>
             </div>
@@ -76,7 +76,7 @@ export default function PesertaPembayaranPage({ akun, onLogout }) {
           <div className="panel">
             <h2>Kirim Bukti Transfer</h2>
             <p className="muted">Pilih pendaftaran yang belum lunas, isi jumlah, lalu unggah bukti (jpg/png/pdf, maks 2 MB). Jika ditolak, Anda bisa unggah ulang.</p>
-            <form onSubmit={submit} className="form" style={{ maxWidth: 560 }}>
+            <form onSubmit={submit} className="form form-max-560">
               <label>
                 Pendaftaran
                 <select
@@ -124,7 +124,7 @@ export default function PesertaPembayaranPage({ akun, onLogout }) {
               </div>
             </form>
             {pendaftaranBelumLunas.length === 0 && (
-              <p className="muted" style={{ marginTop: 12 }}>Tidak ada pendaftaran yang perlu dibayar (semua lunas atau belum ada pendaftaran).</p>
+              <p className="muted mt-12">Tidak ada pendaftaran yang perlu dibayar (semua lunas atau belum ada pendaftaran).</p>
             )}
           </div>
 
@@ -152,7 +152,7 @@ export default function PesertaPembayaranPage({ akun, onLogout }) {
                     <tr key={b.id_pembayaran}>
                       <td>
                         <div>{b.nama_kelas}</div>
-                        <div className="muted" style={{ fontSize: 12 }}>{b.nama_program}</div>
+                        <div className="muted text-small">{b.nama_program}</div>
                       </td>
                       <td>{formatRp(b.jumlah)}</td>
                       <td>{b.metode}</td>
