@@ -12,6 +12,9 @@ import PesertaPembayaranPage from "./pages/PesertaPembayaranPage";
 import InstrukturKelasPage from "./pages/InstrukturKelasPage";
 import PesertaMateriPage from "./pages/PesertaMateriPage";
 import PesertaNilaiPage from "./pages/PesertaNilaiPage";
+import PesertaSertifikatPage from "./pages/PesertaSertifikatPage";
+import AdminSertifikatPage from "./pages/AdminSertifikatPage";
+import PimpinanSertifikatPage from "./pages/PimpinanSertifikatPage";
 
 function routeForRole(peran) {
   const map = {
@@ -147,6 +150,30 @@ export default function App() {
         element={
           <Protected akun={akun} allowed={["Peserta"]}>
             <PesertaNilaiPage akun={akun} onLogout={handleLogout} />
+          </Protected>
+        }
+      />
+      <Route
+        path="/peserta/sertifikat"
+        element={
+          <Protected akun={akun} allowed={["Peserta"]}>
+            <PesertaSertifikatPage akun={akun} onLogout={handleLogout} />
+          </Protected>
+        }
+      />
+      <Route
+        path="/admin/sertifikat"
+        element={
+          <Protected akun={akun} allowed={["Admin"]}>
+            <AdminSertifikatPage akun={akun} onLogout={handleLogout} />
+          </Protected>
+        }
+      />
+      <Route
+        path="/pimpinan/sertifikat"
+        element={
+          <Protected akun={akun} allowed={["Pimpinan"]}>
+            <PimpinanSertifikatPage akun={akun} onLogout={handleLogout} />
           </Protected>
         }
       />

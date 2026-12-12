@@ -220,3 +220,32 @@ export function simpanNilai(body) {
 export function listNilaiSaya() {
   return api('/api/nilai/saya');
 }
+
+// Sertifikat (Slice 8)
+export function listSertifikatSaya() {
+  return api('/api/sertifikat/saya');
+}
+
+export function ajukanSertifikat(id_pendaftaran) {
+  return api('/api/sertifikat/saya', { method: 'POST', body: JSON.stringify({ id_pendaftaran }) });
+}
+
+export function listSertifikatAdmin() {
+  return api('/api/sertifikat/admin');
+}
+
+export function adminAjukanSertifikat(id_pendaftaran) {
+  return api('/api/sertifikat/admin', { method: 'POST', body: JSON.stringify({ id_pendaftaran }) });
+}
+
+export function listSertifikatPimpinan() {
+  return api('/api/sertifikat/pimpinan');
+}
+
+export function keputusanSertifikat(id, body) {
+  return api(`/api/sertifikat/pimpinan/${id}/keputusan`, { method: 'POST', body: JSON.stringify(body) });
+}
+
+export function unduhSertifikatUrl(id) {
+  return `/api/sertifikat/${id}/unduh`;
+}

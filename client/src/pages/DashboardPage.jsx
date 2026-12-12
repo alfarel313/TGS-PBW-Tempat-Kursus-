@@ -44,6 +44,7 @@ export default function DashboardPage({ akun, peran, onLogout, loadDashboard }) 
       ? [
           { to: "/admin/master", title: "Data Master", desc: "Kelola program, instruktur, kelas, dan peserta." },
           { to: "/admin/pembayaran", title: "Pembayaran", desc: "Verifikasi transfer, tolak dengan alasan, dan catat pembayaran tunai." },
+          { to: "/admin/sertifikat", title: "Sertifikat", desc: "Buat pengajuan manual dan pantau status persetujuan sertifikat." },
           { to: "/ganti-kata-sandi", title: "Keamanan Akun", desc: "Perbarui kata sandi akun Anda." },
         ]
       : peran === "Peserta"
@@ -52,6 +53,7 @@ export default function DashboardPage({ akun, peran, onLogout, loadDashboard }) 
           { to: "/peserta/pembayaran", title: "Pembayaran", desc: "Kirim bukti transfer dan pantau status pembayaran Anda." },
           { to: "/peserta/materi", title: "Materi Kelas", desc: "Buka materi pertemuan untuk kelas yang sudah aktif." },
           { to: "/peserta/nilai", title: "Nilai & Kelulusan", desc: "Lihat nilai akhir dan status kelulusan Anda." },
+          { to: "/peserta/sertifikat", title: "Sertifikat", desc: "Ajukan dan unduh sertifikat yang sudah disetujui." },
           { to: "/ganti-kata-sandi", title: "Keamanan Akun", desc: "Perbarui kata sandi akun Anda." },
         ]
       : peran === "Instruktur"
@@ -59,7 +61,10 @@ export default function DashboardPage({ akun, peran, onLogout, loadDashboard }) 
           { to: "/instruktur/kelas", title: "Kelas & Materi", desc: "Lihat jadwal, peserta kelas, dan kelola pertemuan serta materi." },
           { to: "/ganti-kata-sandi", title: "Keamanan Akun", desc: "Perbarui kata sandi akun Anda." },
         ]
-      : [{ to: "/ganti-kata-sandi", title: "Keamanan Akun", desc: "Perbarui kata sandi akun Anda." }];
+      : [
+          { to: "/pimpinan/sertifikat", title: "Persetujuan Sertifikat", desc: "Tinjau, setujui, atau tolak pengajuan sertifikat." },
+          { to: "/ganti-kata-sandi", title: "Keamanan Akun", desc: "Perbarui kata sandi akun Anda." },
+        ];
 
   return (
     <div className="page dashboard-page">
@@ -78,11 +83,14 @@ export default function DashboardPage({ akun, peran, onLogout, loadDashboard }) 
             <Link className="side-link active" to={peran === "Admin" ? "/admin" : `/${peran.toLowerCase()}`}>Dashboard</Link>
             {peran === "Admin" && <Link className="side-link" to="/admin/master">Data Master</Link>}
             {peran === "Admin" && <Link className="side-link" to="/admin/pembayaran">Pembayaran</Link>}
+            {peran === "Admin" && <Link className="side-link" to="/admin/sertifikat">Sertifikat</Link>}
             {peran === "Instruktur" && <Link className="side-link" to="/instruktur/kelas">Kelas & Materi</Link>}
             {peran === "Peserta" && <Link className="side-link" to="/peserta/kelas">Kelas & Pendaftaran</Link>}
             {peran === "Peserta" && <Link className="side-link" to="/peserta/pembayaran">Pembayaran</Link>}
             {peran === "Peserta" && <Link className="side-link" to="/peserta/materi">Materi Kelas</Link>}
             {peran === "Peserta" && <Link className="side-link" to="/peserta/nilai">Nilai & Kelulusan</Link>}
+            {peran === "Peserta" && <Link className="side-link" to="/peserta/sertifikat">Sertifikat</Link>}
+            {peran === "Pimpinan" && <Link className="side-link" to="/pimpinan/sertifikat">Sertifikat</Link>}
             <Link className="side-link" to="/ganti-kata-sandi">Ganti Kata Sandi</Link>
           </div>
 
