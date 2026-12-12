@@ -36,8 +36,8 @@ async function findByIdWithDetail(id, db = pool) {
   const [rows] = await db.execute(
     `SELECT d.id_pendaftaran, d.id_peserta, d.id_kelas, d.tanggal_daftar, d.status_pendaftaran,
             d.total_tagihan, d.status_pembayaran,
-            k.nama_kelas, k.jadwal,
-            p.id_program, p.nama_program, p.deskripsi AS deskripsi_program,
+            k.nama_kelas, k.jadwal, k.id_instruktur,
+            p.id_program, p.nama_program, p.deskripsi AS deskripsi_program, p.nilai_minimal,
             ps.nama_lengkap, ps.no_hp, ps.alamat, a.email
      FROM pendaftaran d
      JOIN kelas k ON k.id_kelas = d.id_kelas
@@ -95,6 +95,26 @@ async function listByKelas(idKelas, db = pool) {
   return rows;
 }
 
+async function listByKelasWithNilai(idKelas, db = pool) {
+  const [rows] = await db.execute(
+    `SELECT d.id_pendaftaran, d.id_peserta, d.id_kelas, d.tanggal_daftar, d.status_pendaftaran,
+            d.total_tagihan, d.status_pembayaran,
+            ps.nama_lengkap AS nama_peserta, a.email, ps.no_hp,
+            n.id_nilai, n.nilai_akhir, n.status_kelulusan,
+            p.nilai_minimal, p.nama_program
+     FROM pendaftaran d
+     JOIN peserta ps ON ps.id_peserta = d.id_peserta
+     JOIN akun a ON a.id_akun = ps.id_akun
+     JOIN kelas k ON k.id_kelas = d.id_kelas
+     JOIN program_kursus p ON p.id_program = k.id_program
+     LEFT JOIN nilai n ON n.id_pendaftaran = d.id_pendaftaran
+     WHERE d.id_kelas = ?
+     ORDER BY ps.nama_lengkap ASC`,
+    [idKelas]
+  );
+  return rows;
+}
+
 async function findActiveByPesertaAndKelas(idPeserta, idKelas, db = pool) {
   const [rows] = await db.execute(
     `SELECT id_pendaftaran, status_pendaftaran FROM pendaftaran
@@ -127,6 +147,7 @@ module.exports = {
   listByPeserta,
   listAll,
   listByKelas,
+  listByKelasWithNilai,
   findActiveByPesertaAndKelas,
   updateStatusPembayaran,
   updateStatusPendaftaran,

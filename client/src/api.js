@@ -206,3 +206,17 @@ export function adminDaftarkanPesertaManual(body) {
 export function getKartuPeserta(id) {
   return api(`/api/pendaftaran/${id}/kartu`);
 }
+
+
+// Nilai (Slice 7)
+export function listNilaiKelasInstruktur(idKelas) {
+  return api(`/api/nilai/instruktur/kelas/${idKelas}`);
+}
+
+export function simpanNilai(body) {
+  return api('/api/nilai/instruktur', { method: 'POST', body: JSON.stringify(body) });
+}
+
+export function listNilaiSaya() {
+  return api('/api/nilai/saya');
+}

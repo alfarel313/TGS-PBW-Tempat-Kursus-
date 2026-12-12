@@ -51,6 +51,7 @@ export default function DashboardPage({ akun, peran, onLogout, loadDashboard }) 
           { to: "/peserta/kelas", title: "Kelas & Pendaftaran", desc: "Lihat kelas tersedia, daftar kelas, dan pantau pendaftaran Anda." },
           { to: "/peserta/pembayaran", title: "Pembayaran", desc: "Kirim bukti transfer dan pantau status pembayaran Anda." },
           { to: "/peserta/materi", title: "Materi Kelas", desc: "Buka materi pertemuan untuk kelas yang sudah aktif." },
+          { to: "/peserta/nilai", title: "Nilai & Kelulusan", desc: "Lihat nilai akhir dan status kelulusan Anda." },
           { to: "/ganti-kata-sandi", title: "Keamanan Akun", desc: "Perbarui kata sandi akun Anda." },
         ]
       : peran === "Instruktur"
@@ -81,6 +82,7 @@ export default function DashboardPage({ akun, peran, onLogout, loadDashboard }) 
             {peran === "Peserta" && <Link className="side-link" to="/peserta/kelas">Kelas & Pendaftaran</Link>}
             {peran === "Peserta" && <Link className="side-link" to="/peserta/pembayaran">Pembayaran</Link>}
             {peran === "Peserta" && <Link className="side-link" to="/peserta/materi">Materi Kelas</Link>}
+            {peran === "Peserta" && <Link className="side-link" to="/peserta/nilai">Nilai & Kelulusan</Link>}
             <Link className="side-link" to="/ganti-kata-sandi">Ganti Kata Sandi</Link>
           </div>
 

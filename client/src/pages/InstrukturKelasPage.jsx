@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   listKelasInstruktur,
-  listPesertaKelasInstruktur,
   listPertemuanKelasInstruktur,
   createPertemuan,
   updatePertemuan,
@@ -10,6 +9,8 @@ import {
   createMateri,
   updateMateri,
   deleteMateri,
+  listNilaiKelasInstruktur,
+  simpanNilai,
 } from "../api";
 
 function fileUrl(filePath) {
@@ -26,6 +27,7 @@ export default function InstrukturKelasPage({ akun, onLogout }) {
   const [materi, setMateri] = useState([]);
   const [error, setError] = useState("");
   const [msg, setMsg] = useState("");
+  const [nilaiInput, setNilaiInput] = useState({});
 
   const [pForm, setPForm] = useState({ judul_pertemuan: "", tanggal_pertemuan: "" });
   const [editingPertemuan, setEditingPertemuan] = useState(null);
@@ -41,11 +43,21 @@ export default function InstrukturKelasPage({ akun, onLogout }) {
   }
 
   async function loadDetail(idKelas) {
-    const [ps, pt] = await Promise.all([
-      listPesertaKelasInstruktur(idKelas),
+    const [nilaiRes, pt] = await Promise.all([
+      listNilaiKelasInstruktur(idKelas),
       listPertemuanKelasInstruktur(idKelas),
     ]);
-    setPeserta(ps.data || []);
+    const pesertaData = nilaiRes.data || [];
+    setPeserta(pesertaData);
+    setNilaiInput((prev) => {
+      const next = { ...prev };
+      for (const p of pesertaData) {
+        if (next[p.id_pendaftaran] === undefined) {
+          next[p.id_pendaftaran] = p.nilai_akhir ?? "";
+        }
+      }
+      return next;
+    });
     setPertemuan(pt.data?.pertemuan || []);
     setMateri(pt.data?.materi || []);
   }
@@ -63,6 +75,7 @@ export default function InstrukturKelasPage({ akun, onLogout }) {
     setPForm({ judul_pertemuan: "", tanggal_pertemuan: "" });
     setMForm({ id_pertemuan: "", judul_materi: "", jenis_materi: "Tautan", tautan: "" });
     setMFile(null);
+    setNilaiInput({});
     try {
       await loadDetail(k.id_kelas);
     } catch (e) {
@@ -173,6 +186,18 @@ export default function InstrukturKelasPage({ akun, onLogout }) {
     }
   }
 
+  async function handleSimpanNilai(p) {
+    setError(""); setMsg("");
+    const nilai = nilaiInput[p.id_pendaftaran];
+    try {
+      const res = await simpanNilai({ id_pendaftaran: p.id_pendaftaran, nilai_akhir: nilai });
+      setMsg(`Nilai ${p.nama_peserta} disimpan. Status: ${res.data.status_kelulusan}.`);
+      await refreshDetail();
+    } catch (e) {
+      setError(e.message || "Gagal menyimpan nilai");
+    }
+  }
+
   return (
     <div className="page dashboard-page">
       <div className="dashboard-shell single">
@@ -229,28 +254,46 @@ export default function InstrukturKelasPage({ akun, onLogout }) {
           {selected && (
             <>
               <div className="panel">
-                <h2>Peserta Kelas: {selected.nama_kelas}</h2>
-                <p className="muted">Daftar peserta yang mendaftar di kelas ini.</p>
+                <h2>Peserta & Nilai: {selected.nama_kelas}</h2>
+                <p className="muted">Input nilai akhir (0-100). Status kelulusan dihitung otomatis berdasarkan nilai minimal program.</p>
                 <div className="table-wrap">
                   <table className="table">
                     <thead>
                       <tr>
                         <th>Nama</th>
                         <th>Email</th>
-                        <th>No HP</th>
-                        <th>Status Pendaftaran</th>
-                        <th>Status Pembayaran</th>
+                        <th>Status Daftar</th>
+                        <th>Nilai Minimal</th>
+                        <th>Nilai Akhir</th>
+                        <th>Status Kelulusan</th>
+                        <th>Aksi</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {peserta.length === 0 && <tr><td colSpan="5" className="muted">Belum ada peserta.</td></tr>}
+                      {peserta.length === 0 && <tr><td colSpan="7" className="muted">Belum ada peserta.</td></tr>}
                       {peserta.map((p) => (
                         <tr key={p.id_pendaftaran}>
                           <td>{p.nama_peserta}</td>
                           <td>{p.email}</td>
-                          <td>{p.no_hp || "-"}</td>
                           <td><span className="badge">{p.status_pendaftaran}</span></td>
-                          <td><span className="badge">{p.status_pembayaran}</span></td>
+                          <td>{p.nilai_minimal}</td>
+                          <td>
+                            <input
+                              type="number"
+                              min="0"
+                              max="100"
+                              step="0.01"
+                              value={nilaiInput[p.id_pendaftaran] ?? ""}
+                              onChange={(e) => setNilaiInput((prev) => ({ ...prev, [p.id_pendaftaran]: e.target.value }))}
+                              style={{ width: 100 }}
+                            />
+                          </td>
+                          <td>
+                            {p.status_kelulusan ? <span className="badge">{p.status_kelulusan}</span> : <span className="muted">Belum dinilai</span>}
+                          </td>
+                          <td>
+                            <button className="small" onClick={() => handleSimpanNilai(p)}>Simpan</button>
+                          </td>
                         </tr>
                       ))}
                     </tbody>

@@ -11,6 +11,7 @@ import AdminPembayaranPage from "./pages/AdminPembayaranPage";
 import PesertaPembayaranPage from "./pages/PesertaPembayaranPage";
 import InstrukturKelasPage from "./pages/InstrukturKelasPage";
 import PesertaMateriPage from "./pages/PesertaMateriPage";
+import PesertaNilaiPage from "./pages/PesertaNilaiPage";
 
 function routeForRole(peran) {
   const map = {
@@ -138,6 +139,14 @@ export default function App() {
         element={
           <Protected akun={akun} allowed={["Peserta"]}>
             <PesertaMateriPage akun={akun} onLogout={handleLogout} />
+          </Protected>
+        }
+      />
+      <Route
+        path="/peserta/nilai"
+        element={
+          <Protected akun={akun} allowed={["Peserta"]}>
+            <PesertaNilaiPage akun={akun} onLogout={handleLogout} />
           </Protected>
         }
       />
