@@ -41,4 +41,7 @@ router.post("/kelas", wrap(async (req) => ({ data: await svc.createKelas(req.bod
 router.put("/kelas/:id", wrap(async (req) => ({ data: await svc.updateKelas(req.params.id, req.body || {}) })));
 router.delete("/kelas/:id", wrap(async (req) => await svc.deleteKelas(req.params.id)));
 
+
+// Reset password akun
+router.post("/akun/:id/reset-password", wrap(async (req) => await svc.resetPasswordAkun(req.params.id, (req.body || {}).kata_sandi_baru)));
 module.exports = router;

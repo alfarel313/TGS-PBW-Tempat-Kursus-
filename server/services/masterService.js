@@ -218,7 +218,19 @@ async function deleteKelas(id) {
   return { message: "Kelas dihapus" };
 }
 
+
+async function resetPasswordAkun(idAkun, kataSandiBaru) {
+  required(idAkun, "Akun wajib dipilih");
+  required(kataSandiBaru, "Kata sandi baru wajib diisi");
+  if (String(kataSandiBaru).length < 6) throw httpError(400, "Kata sandi minimal 6 karakter");
+  const akun = await akunRepo.findById(idAkun);
+  if (!akun) throw httpError(404, "Akun tidak ditemukan");
+  const hash = await bcrypt.hash(String(kataSandiBaru), 10);
+  await akunRepo.updatePassword(idAkun, hash);
+  return { message: "Kata sandi berhasil diatur ulang" };
+}
 module.exports = {
+  resetPasswordAkun,
   listPrograms, createProgram, updateProgram, deleteProgram,
   listInstruktur, createInstruktur, updateInstruktur, deleteInstruktur,
   listPeserta, createPeserta, updatePeserta, deletePeserta,

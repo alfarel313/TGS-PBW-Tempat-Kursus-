@@ -11,6 +11,7 @@ const instrukturRoutes = require("./routes/instruktur");
 const materiRoutes = require("./routes/materi");
 const nilaiRoutes = require("./routes/nilai");
 const sertifikatRoutes = require("./routes/sertifikat");
+const laporanRoutes = require("./routes/laporan");
 
 function createApp() {
   const app = express();
@@ -36,6 +37,7 @@ function createApp() {
   app.use("/api/materi", materiRoutes);
   app.use("/api/nilai", nilaiRoutes);
   app.use("/api/sertifikat", sertifikatRoutes);
+  app.use("/api/laporan", laporanRoutes);
 
   // Handler error sederhana
   app.use((err, _req, res, _next) => {

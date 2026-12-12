@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { masterApi } from "../api";
+import { adminResetPasswordAkun, masterApi } from "../api";
 
 const TABS = [
   { key: "programs", label: "Program" },
@@ -111,6 +111,19 @@ export default function AdminMasterPage({ akun, onLogout }) {
     }
   }
 
+  async function resetPassword(item) {
+    setError("");
+    setMsg("");
+    const kataSandiBaru = window.prompt(`Masukkan kata sandi baru untuk ${item.email}:`);
+    if (kataSandiBaru === null) return;
+    try {
+      const res = await adminResetPasswordAkun(item.id_akun, kataSandiBaru);
+      setMsg(res.message || "Kata sandi berhasil diatur ulang.");
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
   function renderForm() {
     if (tab === "programs") {
       return (
@@ -174,7 +187,7 @@ export default function AdminMasterPage({ akun, onLogout }) {
     }
     if (tab === "instruktur") {
       return <table className="table"><thead><tr><th>Nama</th><th>Email</th><th>No HP</th><th>Aksi</th></tr></thead><tbody>
-        {list.map((i) => <tr key={i.id_instruktur}><td>{i.nama_lengkap}</td><td>{i.email}</td><td>{i.no_hp || "-"}</td><td className="row-actions"><button className="small secondary" onClick={() => startEdit(i)}>Edit</button><button className="small danger" onClick={() => remove(i)}>Hapus</button></td></tr>)}
+        {list.map((i) => <tr key={i.id_instruktur}><td>{i.nama_lengkap}</td><td>{i.email}</td><td>{i.no_hp || "-"}</td><td className="row-actions"><button className="small secondary" onClick={() => startEdit(i)}>Edit</button><button className="small" onClick={() => resetPassword(i)}>Reset Sandi</button><button className="small danger" onClick={() => remove(i)}>Hapus</button></td></tr>)}
       </tbody></table>;
     }
     if (tab === "kelas") {
@@ -183,7 +196,7 @@ export default function AdminMasterPage({ akun, onLogout }) {
       </tbody></table>;
     }
     return <table className="table"><thead><tr><th>Nama</th><th>Email</th><th>No HP</th><th>Alamat</th><th>Aksi</th></tr></thead><tbody>
-      {list.map((p) => <tr key={p.id_peserta}><td>{p.nama_lengkap}</td><td>{p.email}</td><td>{p.no_hp || "-"}</td><td>{p.alamat || "-"}</td><td className="row-actions"><button className="small secondary" onClick={() => startEdit(p)}>Edit</button><button className="small danger" onClick={() => remove(p)}>Hapus</button></td></tr>)}
+      {list.map((p) => <tr key={p.id_peserta}><td>{p.nama_lengkap}</td><td>{p.email}</td><td>{p.no_hp || "-"}</td><td>{p.alamat || "-"}</td><td className="row-actions"><button className="small secondary" onClick={() => startEdit(p)}>Edit</button><button className="small" onClick={() => resetPassword(p)}>Reset Sandi</button><button className="small danger" onClick={() => remove(p)}>Hapus</button></td></tr>)}
     </tbody></table>;
   }
 

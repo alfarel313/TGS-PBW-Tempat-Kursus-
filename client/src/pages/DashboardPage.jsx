@@ -62,6 +62,7 @@ export default function DashboardPage({ akun, peran, onLogout, loadDashboard }) 
           { to: "/ganti-kata-sandi", title: "Keamanan Akun", desc: "Perbarui kata sandi akun Anda." },
         ]
       : [
+          { to: "/pimpinan/laporan", title: "Laporan & Dashboard", desc: "Lihat ringkasan dan unduh laporan PDF per periode." },
           { to: "/pimpinan/sertifikat", title: "Persetujuan Sertifikat", desc: "Tinjau, setujui, atau tolak pengajuan sertifikat." },
           { to: "/ganti-kata-sandi", title: "Keamanan Akun", desc: "Perbarui kata sandi akun Anda." },
         ];
@@ -90,6 +91,7 @@ export default function DashboardPage({ akun, peran, onLogout, loadDashboard }) 
             {peran === "Peserta" && <Link className="side-link" to="/peserta/materi">Materi Kelas</Link>}
             {peran === "Peserta" && <Link className="side-link" to="/peserta/nilai">Nilai & Kelulusan</Link>}
             {peran === "Peserta" && <Link className="side-link" to="/peserta/sertifikat">Sertifikat</Link>}
+            {peran === "Pimpinan" && <Link className="side-link" to="/pimpinan/laporan">Laporan</Link>}
             {peran === "Pimpinan" && <Link className="side-link" to="/pimpinan/sertifikat">Sertifikat</Link>}
             <Link className="side-link" to="/ganti-kata-sandi">Ganti Kata Sandi</Link>
           </div>
@@ -164,6 +166,40 @@ export default function DashboardPage({ akun, peran, onLogout, loadDashboard }) 
                   <div className="stat-label">Peserta</div>
                   <div className="stat-value">{counts ? counts.peserta : "-"}</div>
                   <div className="stat-note">Akun peserta</div>
+                </div>
+              </div>
+            </>
+          )}
+
+          {peran === "Pimpinan" && info?.summary && (
+            <>
+              <div className="section-head">
+                <div>
+                  <h2>Ringkasan Operasional</h2>
+                  <p className="muted">Ringkasan peserta, pendaftaran, pembayaran, dan nilai.</p>
+                </div>
+                <Link className="btn" to="/pimpinan/laporan">Buka Laporan</Link>
+              </div>
+              <div className="stats-grid stats-grid-4">
+                <div className="stat-card accent">
+                  <div className="stat-label">Peserta</div>
+                  <div className="stat-value">{info.summary.peserta?.total ?? "-"}</div>
+                  <div className="stat-note">Total peserta</div>
+                </div>
+                <div className="stat-card accent">
+                  <div className="stat-label">Pendaftaran</div>
+                  <div className="stat-value">{info.summary.pendaftaran?.total ?? "-"}</div>
+                  <div className="stat-note">Aktif: {info.summary.pendaftaran?.aktif ?? 0} | Menunggu: {info.summary.pendaftaran?.menunggu ?? 0}</div>
+                </div>
+                <div className="stat-card accent">
+                  <div className="stat-label">Pembayaran</div>
+                  <div className="stat-value">{info.summary.pembayaran?.lunas ?? "-"}</div>
+                  <div className="stat-note">Lunas (belum lunas: {info.summary.pembayaran?.belum_lunas ?? 0})</div>
+                </div>
+                <div className="stat-card accent">
+                  <div className="stat-label">Nilai / Lulus</div>
+                  <div className="stat-value">{info.summary.nilai?.lulus ?? "-"}</div>
+                  <div className="stat-note">Lulus dari {info.summary.nilai?.total ?? 0} nilai</div>
                 </div>
               </div>
             </>

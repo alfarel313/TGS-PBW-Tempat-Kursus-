@@ -249,3 +249,23 @@ export function keputusanSertifikat(id, body) {
 export function unduhSertifikatUrl(id) {
   return `/api/sertifikat/${id}/unduh`;
 }
+
+export function adminResetPasswordAkun(idAkun, kata_sandi_baru) {
+  return api('/api/master/akun/' + idAkun + '/reset-password', { method: 'POST', body: JSON.stringify({ kata_sandi_baru }) });
+}
+
+export function getLaporan(jenis, { dari = '', sampai = '' } = {}) {
+  const params = new URLSearchParams();
+  if (dari) params.set('dari', dari);
+  if (sampai) params.set('sampai', sampai);
+  const q = params.toString();
+  return api('/api/laporan/' + jenis + (q ? '?' + q : ''));
+}
+
+export function getLaporanPdfUrl(jenis, { dari = '', sampai = '' } = {}) {
+  const params = new URLSearchParams();
+  if (dari) params.set('dari', dari);
+  if (sampai) params.set('sampai', sampai);
+  const q = params.toString();
+  return '/api/laporan/' + jenis + '/pdf' + (q ? '?' + q : '');
+}

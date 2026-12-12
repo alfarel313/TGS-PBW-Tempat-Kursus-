@@ -39,6 +39,7 @@ module.exports = [
         alert: "readonly",
         localStorage: "readonly",
         FormData: "readonly",
+        URLSearchParams: "readonly",
       },
     },
     rules: {
